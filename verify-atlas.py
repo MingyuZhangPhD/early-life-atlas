@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Verify the exact v31 Atlas static ZIP and assemble a new output, offline.
+"""Verify the exact v32 Atlas static ZIP and assemble a new output, offline.
 
 This standalone file needs only the pinned ZIP. Every archive/manifest/member
 byte is verified in memory before output creation. ZIP/core/path/safe-write
-logic is reused unchanged from the validated v31 transfer assembler.
+logic is reused unchanged from the validated v32 transfer assembler.
 """
 from __future__ import annotations
 
@@ -23,13 +23,13 @@ import zipfile
 
 
 
-SOURCE_COMMIT = "8f2794a9635e2a167ce3711949a38471383462df"
+SOURCE_COMMIT = "9928554ab33dca64e6ec1416fc1c992c1d46fbc4"
 
 
 BASE_PATH = "/early-life-atlas/"
 
 
-COUNTS = {"primaryPapers": 421, "reviews": 77, "analysisRows": 1863}
+COUNTS = {"analysisRows": 1863, "primaryPapers": 421, "reviews": 77}
 
 
 MAX_ZIP_BYTES = 8 * 1024 * 1024
@@ -56,6 +56,7 @@ STUDY_PATH = re.compile(r"study/(?:[1-9][0-9]{0,9}|r-[a-z0-9][a-z0-9-]{3,75})/in
 STATIC_PATHS = frozenset({
     "assets/ui/model.js", "assets/ui/view.js", "assets/ui/outcomes.js",
     "assets/ui/exposure-topics.js", "assets/ui/access-location.js",
+    "assets/ui/filter-groups.js", "assets/ui/methods-content.js",
     "style.css", "search.js", "assets/render.js", "assets/boot.js",
     "assets/app.js", "assets/noscript.css", "data.json", "taxonomy.json",
     "public-data-allowlist.json", ".nojekyll", "index.html", "404.html",
@@ -70,12 +71,9 @@ STATIC_PATHS = frozenset({
 MANIFEST_NAME = "export-manifest.json"
 
 
-ARCHIVE_BYTES = 1687291
-ARCHIVE_SHA256 = "9390ed6ac9e3f0cb5191ea6732c72adc70f569001691ee5f545d9492141fffe2"
-PINNED_MANIFEST = {"exportManifest": {
-    "path": "export-manifest.json", "bytes": 73037,
-    "sha256": "f08313858eb73859616b199e8b5f18ef548ba843b20ab40c880452ad1e161b01"
-}}
+ARCHIVE_BYTES = 1652678
+ARCHIVE_SHA256 = "80c6c54c78605b631ef59c909e0be81eb39946ecd0f50d9fe4132e207838a8a1"
+PINNED_MANIFEST = {"exportManifest": {"bytes": 73357, "path": "export-manifest.json", "sha256": "65b6e47fc47d1f79a7c20d9031eb6088cbce6f28cac954ba4b5913f3b2edfdf0"}}
 
 
 class AssemblyError(ValueError):
@@ -297,8 +295,8 @@ def verify_archive(archive, output):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Verify and assemble the exact offline v31 Atlas ZIP")
-    parser.add_argument("--archive", required=True, help="The exact early-life-atlas-pages-v31.zip file")
+    parser = argparse.ArgumentParser(description="Verify and assemble the exact offline v32 Atlas ZIP")
+    parser.add_argument("--archive", required=True, help="The exact early-life-atlas-pages-v32.zip file")
     parser.add_argument("--output", required=True, help="New output directory; must not exist")
     args = parser.parse_args(argv)
     try:
