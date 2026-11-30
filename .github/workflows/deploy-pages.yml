@@ -1,0 +1,53 @@
+name: Deploy verified Atlas snapshot
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  verify-and-upload:
+    if: github.repository == 'MingyuZhangPhD/early-life-atlas' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the selected main commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify the pinned public ZIP and unpack offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' '9390ed6ac9e3f0cb5191ea6732c72adc70f569001691ee5f545d9492141fffe2' 'early-life-atlas-pages-v31.zip' | sha256sum --check --strict
+          printf '%s  %s\n' '39248b64a036e8574edad167fd06c107e82110d8d517f19b4752dd9c3810abd9' 'verify-atlas.py' | sha256sum --check --strict
+          python3 verify-atlas.py --archive early-life-atlas-pages-v31.zip --output _site
+      - name: Upload only the verified static files
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: _site
+          retention-days: 1
+
+  deploy:
+    if: github.repository == 'MingyuZhangPhD/early-life-atlas' && github.ref == 'refs/heads/main'
+    needs: verify-and-upload
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the verified Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
