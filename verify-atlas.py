@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the exact v32 Atlas static ZIP and assemble a new output, offline.
+"""Verify the exact 462-paper Atlas static ZIP and assemble a new output, offline.
 
 This standalone file needs only the pinned ZIP. Every archive/manifest/member
 byte is verified in memory before output creation. ZIP/core/path/safe-write
@@ -29,7 +29,7 @@ SOURCE_COMMIT = "9928554ab33dca64e6ec1416fc1c992c1d46fbc4"
 BASE_PATH = "/early-life-atlas/"
 
 
-COUNTS = {"analysisRows": 1900, "primaryPapers": 458, "reviews": 77}
+COUNTS = {"analysisRows": 1924, "primaryPapers": 462, "reviews": 77}
 
 
 MAX_ZIP_BYTES = 8 * 1024 * 1024
@@ -64,16 +64,16 @@ STATIC_PATHS = frozenset({
     "contact/index.html", "suggest/index.html", "search-strategy/index.html",
     "search-strategy/as-run/index.html", "search-strategy/as-run.json",
     "search-strategy/as-run.txt", "search-strategy/history.json",
-    "search-strategy/index.json",
+    "search-strategy/index.json", "search-strategy/2026-12-03.json",
 })
 
 
 MANIFEST_NAME = "export-manifest.json"
 
 
-ARCHIVE_BYTES = 1828642
-ARCHIVE_SHA256 = "1c0c214c95b1d2b436a0373fa0efacbc7a86cec73beee69a4b0998cb7a931c78"
-PINNED_MANIFEST = {"exportManifest": {"bytes": 79663, "path": "export-manifest.json", "sha256": "8701f081b84240dc1c512c334184e414acccbba8d3e0c1e8edb6bc45c0ab5f49"}}
+ARCHIVE_BYTES = 1851991
+ARCHIVE_SHA256 = "8690e42db20b0cd34052606b8bde1293f54f0dc5b5769a9eb9b8db21661f8c04"
+PINNED_MANIFEST = {"exportManifest": {"bytes": 80468, "path": "export-manifest.json", "sha256": "a01816d693aa153520bb19987f2fbe571ad74865217dd4bc0aa8513092e52a6b"}}
 
 
 class AssemblyError(ValueError):
@@ -295,8 +295,8 @@ def verify_archive(archive, output):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Verify and assemble the exact offline v32 Atlas ZIP")
-    parser.add_argument("--archive", required=True, help="The exact early-life-atlas-pages-v32-plus-ft23-workflow-dec2-search-byline.zip file")
+    parser = argparse.ArgumentParser(description="Verify and assemble the exact offline 462-paper Atlas ZIP")
+    parser.add_argument("--archive", required=True, help="The exact early-life-atlas-pages-v32-plus-ft27-workflow-dec3-search-byline.zip file")
     parser.add_argument("--output", required=True, help="New output directory; must not exist")
     args = parser.parse_args(argv)
     try:
