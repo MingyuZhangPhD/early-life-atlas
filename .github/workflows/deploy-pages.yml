@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'early-life-atlas-pages-v32-plus-ft22-workflow-dec2-search-byline.zip'
+      - 'early-life-atlas-pages-v32-plus-ft23-workflow-dec2-search-byline.zip'
 
 permissions: {}
 
@@ -31,9 +31,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          printf '%s  %s\n' '84217f9a572cc3a9d959866c1f50f2541efef8ee582805c6a9371ebcf1de1269' 'early-life-atlas-pages-v32-plus-ft22-workflow-dec2-search-byline.zip' | sha256sum --check --strict
-          printf '%s  %s\n' '3e297f825e28dc80be9727fa8f2cd3891fa8fbe0302b900c835513062a5d5eec' 'verify-atlas.py' | sha256sum --check --strict
-          python3 verify-atlas.py --archive early-life-atlas-pages-v32-plus-ft22-workflow-dec2-search-byline.zip --output _site
+          printf '%s  %s\n' '1c0c214c95b1d2b436a0373fa0efacbc7a86cec73beee69a4b0998cb7a931c78' 'early-life-atlas-pages-v32-plus-ft23-workflow-dec2-search-byline.zip' | sha256sum --check --strict
+          printf '%s  %s\n' 'd8a00f49372699e7ccec410c6a9fa4ef0079267be2ae4c6ce2544b23c531ef31' 'verify-atlas.py' | sha256sum --check --strict
+          python3 verify-atlas.py --archive early-life-atlas-pages-v32-plus-ft23-workflow-dec2-search-byline.zip --output _site
       - name: Upload only the verified static files
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
