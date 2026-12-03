@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the exact 462-paper Atlas static ZIP and assemble a new output, offline.
+"""Verify the exact 464-paper Atlas static ZIP and assemble a new output, offline.
 
 This standalone file needs only the pinned ZIP. Every archive/manifest/member
 byte is verified in memory before output creation. ZIP/core/path/safe-write
@@ -29,7 +29,7 @@ SOURCE_COMMIT = "9928554ab33dca64e6ec1416fc1c992c1d46fbc4"
 BASE_PATH = "/early-life-atlas/"
 
 
-COUNTS = {"analysisRows": 1924, "primaryPapers": 462, "reviews": 77}
+COUNTS = {"analysisRows": 1930, "primaryPapers": 464, "reviews": 77}
 
 
 MAX_ZIP_BYTES = 8 * 1024 * 1024
@@ -71,9 +71,9 @@ STATIC_PATHS = frozenset({
 MANIFEST_NAME = "export-manifest.json"
 
 
-ARCHIVE_BYTES = 1851991
-ARCHIVE_SHA256 = "8690e42db20b0cd34052606b8bde1293f54f0dc5b5769a9eb9b8db21661f8c04"
-PINNED_MANIFEST = {"exportManifest": {"bytes": 80468, "path": "export-manifest.json", "sha256": "a01816d693aa153520bb19987f2fbe571ad74865217dd4bc0aa8513092e52a6b"}}
+ARCHIVE_BYTES = 1860790
+ARCHIVE_SHA256 = "4a5a0460cc16c22fe8ab6cccb29931c9984ded229ec2f647c48f81f98bb6f883"
+PINNED_MANIFEST = {"exportManifest": {"bytes": 80808, "path": "export-manifest.json", "sha256": "9e267c100edf96b2117936fbd4733d83bfc3b1c40af0efe7d3b16fe77047c210"}}
 
 
 class AssemblyError(ValueError):
@@ -295,8 +295,8 @@ def verify_archive(archive, output):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Verify and assemble the exact offline 462-paper Atlas ZIP")
-    parser.add_argument("--archive", required=True, help="The exact early-life-atlas-pages-v32-plus-ft27-workflow-dec3-search-byline.zip file")
+    parser = argparse.ArgumentParser(description="Verify and assemble the exact offline 464-paper Atlas ZIP")
+    parser.add_argument("--archive", required=True, help="The exact early-life-atlas-pages-v32-plus-ir05-workflow-dec3.zip file")
     parser.add_argument("--output", required=True, help="New output directory; must not exist")
     args = parser.parse_args(argv)
     try:
