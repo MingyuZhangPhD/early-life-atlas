@@ -2,6 +2,10 @@ name: Deploy verified Atlas snapshot
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'early-life-atlas-pages-v32-plus-ft15.zip'
 
 permissions: {}
 
@@ -27,9 +31,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          printf '%s  %s\n' '80c6c54c78605b631ef59c909e0be81eb39946ecd0f50d9fe4132e207838a8a1' 'early-life-atlas-pages-v32.zip' | sha256sum --check --strict
-          printf '%s  %s\n' 'c645cab7da311a66d5275c7bc4b7a95bd0eef6ac3f0f0d72780383b2dbe8ead7' 'verify-atlas.py' | sha256sum --check --strict
-          python3 verify-atlas.py --archive early-life-atlas-pages-v32.zip --output _site
+          printf '%s  %s\n' 'c24e67a32bbf786b855745bef862a49dcefd7313996c36f352ed9f797ad47fda' 'early-life-atlas-pages-v32-plus-ft15.zip' | sha256sum --check --strict
+          printf '%s  %s\n' 'e189448cb0174f34be0f254724c223a049beabb2130bcbbc2123da892b76b2f3' 'verify-atlas.py' | sha256sum --check --strict
+          python3 verify-atlas.py --archive early-life-atlas-pages-v32-plus-ft15.zip --output _site
       - name: Upload only the verified static files
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
