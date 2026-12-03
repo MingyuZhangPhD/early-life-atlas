@@ -29,7 +29,7 @@ SOURCE_COMMIT = "9928554ab33dca64e6ec1416fc1c992c1d46fbc4"
 BASE_PATH = "/early-life-atlas/"
 
 
-COUNTS = {"analysisRows": 1891, "primaryPapers": 449, "reviews": 77}
+COUNTS = {"analysisRows": 1893, "primaryPapers": 451, "reviews": 77}
 
 
 MAX_ZIP_BYTES = 8 * 1024 * 1024
@@ -71,9 +71,9 @@ STATIC_PATHS = frozenset({
 MANIFEST_NAME = "export-manifest.json"
 
 
-ARCHIVE_BYTES = 1794892
-ARCHIVE_SHA256 = "462aa8dc74cb5d59bebebe2be2a670297eeba3b6f460b5fb627c35ced9ec5317"
-PINNED_MANIFEST = {"exportManifest": {"bytes": 78223, "path": "export-manifest.json", "sha256": "fffe529d08f65220a618306c02a6609973f07ce41d8018a6b6aea5e0baac1931"}}
+ARCHIVE_BYTES = 1802353
+ARCHIVE_SHA256 = "f07f661bdad114700445f7861461edaf668947acb3a9f23824223b29bc6beeab"
+PINNED_MANIFEST = {"exportManifest": {"bytes": 78543, "path": "export-manifest.json", "sha256": "b63cb2ca73c0162f8878095822730c75b73c826dd45b7755943ea7b6676e30bf"}}
 
 
 class AssemblyError(ValueError):
@@ -296,7 +296,7 @@ def verify_archive(archive, output):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Verify and assemble the exact offline v32 Atlas ZIP")
-    parser.add_argument("--archive", required=True, help="The exact early-life-atlas-pages-v32-plus-ft18-workflow-dec2-search-byline.zip file")
+    parser.add_argument("--archive", required=True, help="The exact early-life-atlas-pages-v32-plus-ft19-workflow-dec2-search-byline.zip file")
     parser.add_argument("--output", required=True, help="New output directory; must not exist")
     args = parser.parse_args(argv)
     try:
