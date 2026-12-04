@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the exact 496-paper Atlas static ZIP and assemble a new output, offline.
+"""Verify the exact 498-paper Atlas static ZIP and assemble a new output, offline.
 
 This standalone file needs only the pinned ZIP. Every archive/manifest/member
 byte is verified in memory before output creation. ZIP/core/path/safe-write
@@ -29,7 +29,7 @@ SOURCE_COMMIT = "9928554ab33dca64e6ec1416fc1c992c1d46fbc4"
 BASE_PATH = "/early-life-atlas/"
 
 
-COUNTS = {"analysisRows": 2140, "primaryPapers": 496, "reviews": 77}
+COUNTS = {"analysisRows": 2166, "primaryPapers": 498, "reviews": 77}
 
 
 MAX_ZIP_BYTES = 8 * 1024 * 1024
@@ -71,9 +71,9 @@ STATIC_PATHS = frozenset({
 MANIFEST_NAME = "export-manifest.json"
 
 
-ARCHIVE_BYTES = 2014064
-ARCHIVE_SHA256 = "02f29df61ccb7a686c17086281d474debb041382cafcbe5031a9545f0c3e638d"
-PINNED_MANIFEST = {"exportManifest": {"bytes": 86159, "path": "export-manifest.json", "sha256": "e2a07b29a1e71bdc751112e3c101f66c4b85b01a10fa1337fdedb7a89d74d9da"}}
+ARCHIVE_BYTES = 2026275
+ARCHIVE_SHA256 = "bac7727a334188a8412faf603076239eb0381c5e36b7ea059c850eecbd39654f"
+PINNED_MANIFEST = {"exportManifest": {"bytes": 86480, "path": "export-manifest.json", "sha256": "ae95edd7760bf9d426689e761e05bf2ce987e03dd33b867977773f2280b2942e"}}
 
 
 class AssemblyError(ValueError):
@@ -295,8 +295,8 @@ def verify_archive(archive, output):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Verify and assemble the exact offline 496-paper Atlas ZIP")
-    parser.add_argument("--archive", required=True, help="The exact early-life-atlas-pages-v32-plus-ir21-workflow-dec4.zip file")
+    parser = argparse.ArgumentParser(description="Verify and assemble the exact offline 498-paper Atlas ZIP")
+    parser.add_argument("--archive", required=True, help="The exact early-life-atlas-pages-v32-plus-ir22-workflow-dec4.zip file")
     parser.add_argument("--output", required=True, help="New output directory; must not exist")
     args = parser.parse_args(argv)
     try:
