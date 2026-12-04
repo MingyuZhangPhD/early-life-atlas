@@ -31,8 +31,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          printf '%s  %s\n' '167ea0423c262c97eac6e59881790674dd17f35340d66c5965a8b78599542529' 'early-life-atlas-pages-v32-plus-ir11-workflow-dec3.zip' | sha256sum --check --strict
-          printf '%s  %s\n' '2a5e045bd9f6526b7bf542a7e7d3cf925cba8fbdfbb7132ee321863cad2dd1b1' 'verify-atlas.py' | sha256sum --check --strict
+          printf '%s  %s\n' 'b5f46adb8323f86f2230aef50b02de26b9a993a3d190988ab9fc6e6b5d5f9556' 'early-life-atlas-pages-v32-plus-ir11-workflow-dec3.zip' | sha256sum --check --strict
+          printf '%s  %s\n' '62f73df833bff7228ed34fc8aaf653ca372fd585aaba9c1427b07fded5b1a92c' 'verify-atlas.py' | sha256sum --check --strict
           python3 verify-atlas.py --archive early-life-atlas-pages-v32-plus-ir11-workflow-dec3.zip --output _site
       - name: Upload only the verified static files
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
