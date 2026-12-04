@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'early-life-atlas-pages-v32-plus-ir15-workflow-dec3.zip'
+      - 'early-life-atlas-pages-v32-plus-ir16-workflow-dec4.zip'
 
 permissions: {}
 
@@ -31,9 +31,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          printf '%s  %s\n' 'a9b782e6130a627a13ffe79cbf1c567ed944e9d23df2b4fc62816fdaf6f55e24' 'early-life-atlas-pages-v32-plus-ir15-workflow-dec3.zip' | sha256sum --check --strict
-          printf '%s  %s\n' '6d876d896c6ebd93f249f302bd219774b1ab51d0852c704e09fa61a4520a927e' 'verify-atlas.py' | sha256sum --check --strict
-          python3 verify-atlas.py --archive early-life-atlas-pages-v32-plus-ir15-workflow-dec3.zip --output _site
+          printf '%s  %s\n' '092b055e783a1890f02acd80ac2c5ffe782afc989d65cb7e7a49ac6d9efc6a0b' 'early-life-atlas-pages-v32-plus-ir16-workflow-dec4.zip' | sha256sum --check --strict
+          printf '%s  %s\n' '524fb7a887e30af53ab7ad24368cee3751ac3db96e7c0479d6fee99115474b43' 'verify-atlas.py' | sha256sum --check --strict
+          python3 verify-atlas.py --archive early-life-atlas-pages-v32-plus-ir16-workflow-dec4.zip --output _site
       - name: Upload only the verified static files
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
