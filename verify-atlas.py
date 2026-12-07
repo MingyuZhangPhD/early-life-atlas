@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the exact 507-paper Atlas static ZIP and assemble a new output, offline.
+"""Verify the exact 509-paper Atlas static ZIP and assemble a new output, offline.
 
 This standalone file needs only the pinned ZIP. Every archive/manifest/member
 byte is verified in memory before output creation. ZIP/core/path/safe-write
@@ -29,7 +29,7 @@ SOURCE_COMMIT = "9928554ab33dca64e6ec1416fc1c992c1d46fbc4"
 BASE_PATH = "/early-life-atlas/"
 
 
-COUNTS = {"analysisRows": 2405, "primaryPapers": 507, "reviews": 77}
+COUNTS = {"analysisRows": 2553, "primaryPapers": 509, "reviews": 77}
 
 
 MAX_ZIP_BYTES = 8 * 1024 * 1024
@@ -71,9 +71,9 @@ STATIC_PATHS = frozenset({
 MANIFEST_NAME = "export-manifest.json"
 
 
-ARCHIVE_BYTES = 2091173
-ARCHIVE_SHA256 = "721622337f24fc614c64b9f4cd7948b4c77ceec5a95f70c7b9280995043fbe8c"
-PINNED_MANIFEST = {"exportManifest": {"bytes": 88102, "path": "export-manifest.json", "sha256": "cb66e66af54ce429da7138ee23d6a10b46ad44763b12623b870cc0ad5d5f345d"}}
+ARCHIVE_BYTES = 2119086
+ARCHIVE_SHA256 = "97a077d3a2293581f31d7d7b4310f5c595f6a1d0fcf51d3760e16f7ad535d710"
+PINNED_MANIFEST = {"exportManifest": {"bytes": 88425, "path": "export-manifest.json", "sha256": "c6235240eddb2d7490fc92539fbd3a59fb9ea1202eea5f2a232703f74afa18c1"}}
 
 
 class AssemblyError(ValueError):
@@ -295,8 +295,8 @@ def verify_archive(archive, output):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Verify and assemble the exact offline 507-paper Atlas ZIP")
-    parser.add_argument("--archive", required=True, help="The exact early-life-atlas-pages-v32-plus-ir26-ir27-workflow-dec7.zip file")
+    parser = argparse.ArgumentParser(description="Verify and assemble the exact offline 509-paper Atlas ZIP")
+    parser.add_argument("--archive", required=True, help="The exact early-life-atlas-pages-v32-plus-ir28-workflow-dec7.zip file")
     parser.add_argument("--output", required=True, help="New output directory; must not exist")
     args = parser.parse_args(argv)
     try:
