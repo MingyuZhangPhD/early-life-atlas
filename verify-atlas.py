@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the exact 521-paper Atlas static ZIP and assemble a new output, offline.
+"""Verify the exact 523-paper Atlas static ZIP and assemble a new output, offline.
 
 This standalone file needs only the pinned ZIP. Every archive/manifest/member
 byte is verified in memory before output creation. ZIP/core/path/safe-write
@@ -23,13 +23,13 @@ import zipfile
 
 
 
-SOURCE_COMMIT = "9928554ab33dca64e6ec1416fc1c992c1d46fbc4"
+SOURCE_COMMIT = "e3aad59508f4383cf855fcac8eb41c3e0371b65a"
 
 
 BASE_PATH = "/early-life-atlas/"
 
 
-COUNTS = {"analysisRows": 2668, "primaryPapers": 521, "reviews": 77}
+COUNTS = {"analysisRows": 2673, "primaryPapers": 523, "reviews": 77}
 
 
 MAX_ZIP_BYTES = 8 * 1024 * 1024
@@ -71,9 +71,9 @@ STATIC_PATHS = frozenset({
 MANIFEST_NAME = "export-manifest.json"
 
 
-ARCHIVE_BYTES = 2181751
-ARCHIVE_SHA256 = "305e3e1bc71a6be11bc2cf8017cedc2973225788471ebfcb4e4e4df8b89630c5"
-PINNED_MANIFEST = {"exportManifest": {"bytes": 90355, "path": "export-manifest.json", "sha256": "c26b6051b3a58b410fd989073a12f3319cd3112520122a38748e35e8dd41ca2c"}}
+ARCHIVE_BYTES = 2189437
+ARCHIVE_SHA256 = "f87adc4392bd0057db2de899554b85e1f8a3928e6f6e2d54a0fae606221f8fb7"
+PINNED_MANIFEST = {"exportManifest": {"bytes": 90676, "path": "export-manifest.json", "sha256": "5176d394eac83121089e20ffbfb08347b28b3451ce04ae9e72a2b063db5901f1"}}
 
 
 class AssemblyError(ValueError):
@@ -295,8 +295,8 @@ def verify_archive(archive, output):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Verify and assemble the exact offline 521-paper Atlas ZIP")
-    parser.add_argument("--archive", required=True, help="The exact early-life-atlas-pages-v32-plus-ir34-workflow-dec7.zip file")
+    parser = argparse.ArgumentParser(description="Verify and assemble the exact offline 523-paper Atlas ZIP")
+    parser.add_argument("--archive", required=True, help="The exact early-life-atlas-pages-v32-plus-ir35-dec8.zip file")
     parser.add_argument("--output", required=True, help="New output directory; must not exist")
     args = parser.parse_args(argv)
     try:
